@@ -1,0 +1,110 @@
+{
+  "name": "fragmented-keys",
+  "version": "0.1.0",
+  "description": "Tag-versioned cache invalidation library for TypeScript",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./promise": {
+      "import": {
+        "types": "./dist/promise.d.ts",
+        "default": "./dist/promise.js"
+      },
+      "require": {
+        "types": "./dist/promise.d.cts",
+        "default": "./dist/promise.cjs"
+      }
+    },
+    "./callback": {
+      "import": {
+        "types": "./dist/callback.d.ts",
+        "default": "./dist/callback.js"
+      },
+      "require": {
+        "types": "./dist/callback.d.cts",
+        "default": "./dist/callback.cjs"
+      }
+    },
+    "./observable": {
+      "import": {
+        "types": "./dist/observable.d.ts",
+        "default": "./dist/observable.js"
+      },
+      "require": {
+        "types": "./dist/observable.d.cts",
+        "default": "./dist/observable.cjs"
+      }
+    },
+    "./sync": {
+      "import": {
+        "types": "./dist/sync.d.ts",
+        "default": "./dist/sync.js"
+      },
+      "require": {
+        "types": "./dist/sync.d.cts",
+        "default": "./dist/sync.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "ioredis": ">=5.0.0",
+    "rxjs": ">=7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "ioredis": {
+      "optional": true
+    },
+    "rxjs": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.8.0",
+    "ioredis": "^5.4.0",
+    "rxjs": "^7.8.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "keywords": [
+    "cache",
+    "invalidation",
+    "redis",
+    "tags",
+    "versioning",
+    "fragmented-keys"
+  ],
+  "license": "MIT",
+  "author": "Noizu Labs, Inc.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/noizu-labs/fragmented-keys-ts"
+  }
+}
