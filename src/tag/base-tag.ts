@@ -36,7 +36,7 @@ export abstract class BaseTag implements Tag {
 
   async getFullTag(): Promise<string> {
     const version = await this.getTagVersion();
-    return `${this.getTagName()}:v${version}`;
+    return `${this.getTagName()}@${version}`;
   }
 
   getCacheHandler(): CacheHandler {

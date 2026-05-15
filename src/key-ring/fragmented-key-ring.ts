@@ -145,6 +145,7 @@ export function createKeyRing(options?: KeyRingOptions): DynamicKeyRing {
         prop.endsWith("KeyObj")
       ) {
         const rawName = prop.slice(3, -6);
+        if (!rawName) return Reflect.get(target, prop, receiver);
         return (...args: string[]) => {
           const definitions = target.listDefinedKeys();
           const match = Object.keys(definitions).find(

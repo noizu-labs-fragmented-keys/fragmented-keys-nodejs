@@ -19,11 +19,12 @@ export class StandardKey implements Key {
 
   async getKeyStr(hash = true): Promise<string> {
     await this._gatherGroupVersions();
-    const tagParts: string[] = [];
+    const parts = [`${this._key}_${this._groupId}`];
     for (const tag of this._tags) {
-      tagParts.push(await tag.getFullTag());
+      const version = await tag.getTagVersion();
+      parts.push(`:t${tag.getTagName()}:v${version}`);
     }
-    const raw = `${this._key}_${this._groupId}:t${tagParts.join(":t")}`;
+    const raw = parts.join("");
     if (!hash) {
       return raw;
     }

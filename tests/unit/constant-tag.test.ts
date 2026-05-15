@@ -59,6 +59,6 @@ describe("ConstantTag", () => {
 
   it("getFullTag formats correctly", async () => {
     const tag = new ConstantTag("User", "123", 2.5);
-    expect(await tag.getFullTag()).toBe("User_123DefaultPrefix:v2.5");
+    expect(await tag.getFullTag()).toBe("User_123DefaultPrefix@2.5");
   });
 });

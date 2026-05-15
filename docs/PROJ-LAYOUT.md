@@ -12,19 +12,18 @@ fragmented-keys-ts/
 ├── biome.json                          # Linter/formatter config
 ├── docker-compose.yml                  # Redis + Sentinel test infrastructure
 ├── LICENSE                             # MIT
-├── README.md                           # Usage docs
-├── CLAUDE.md                           # AI assistant context
+├── .gitignore                          # Excludes node_modules, dist, coverage, etc.
+│
+├── .envrc                              # direnv — loads environment
 │
 ├── docs/
-│   ├── PROJ-ARCH.md                    # Architecture overview (this companion)
-│   └── PROJ-LAYOUT.md                  # This file
+│   ├── PROJ-ARCH.md                    # Architecture overview
+│   ├── PROJ-ARCH.summary.md            # Architecture quick reference
+│   ├── PROJ-LAYOUT.md                  # This file
+│   └── PROJ-LAYOUT.summary.md          # Layout quick reference
 │
 ├── src/
-│   ├── index.ts                        # Core barrel: types, interfaces, Configuration, MemoryHandler
-│   ├── promise.ts                      # Promise-style entry: all async classes
-│   ├── callback.ts                     # Callback-style entry: Node (err, result) adapters
-│   ├── observable.ts                   # Observable-style entry: RxJS adapters
-│   ├── sync.ts                         # Sync-style entry: MemoryHandler-only sync classes
+│   ├── configuration.ts                # Static singleton: default handler, global prefix, cache prefix
 │   │
 │   ├── interfaces/
 │   │   ├── cache-handler.ts            # CacheHandler — async cache backend contract
@@ -40,12 +39,7 @@ fragmented-keys-ts/
 │   │
 │   ├── cache-handler/
 │   │   ├── memory-handler.ts           # In-memory Map (sync + async)
-│   │   ├── redis-handler.ts            # ioredis single-instance
-│   │   ├── redis-sentinel-handler.ts   # ioredis Sentinel HA
-│   │   ├── redis-shard-router.ts       # Routes to shards by tag/key pattern
-│   │   └── encrypted-handler.ts        # Decorator: encrypt/decrypt via any handler
-│   │
-│   ├── configuration.ts               # Static singleton: default handler, global prefix, cache prefix
+│   │   └── redis-handler.ts            # ioredis single-instance backend (async)
 │   │
 │   ├── tag/
 │   │   ├── base-tag.ts                 # Abstract: lazy version loading, cache persistence
@@ -58,19 +52,13 @@ fragmented-keys-ts/
 │   ├── key-ring/
 │   │   └── fragmented-key-ring.ts      # Factory, 3-tier merging, ES6 Proxy dynamic accessor
 │   │
-│   ├── adapters/
-│   │   ├── callback-adapter.ts         # Promise → Node callback (err, result)
-│   │   └── observable-adapter.ts       # Promise → RxJS Observable
+│   ├── adapters/                       # (planned) Callback/Observable adapters
 │   │
-│   └── encryption/
-│       ├── aes-256-gcm-strategy.ts     # Built-in AES-256-GCM via node:crypto
-│       └── noop-strategy.ts            # Passthrough (no encryption)
+│   └── encryption/                     # (planned) AES-256-GCM, noop strategies
 │
 └── tests/
     ├── setup.ts                        # Global beforeEach: Configuration.reset()
-    ├── helpers/
-    │   ├── redis-setup.ts              # Docker Redis lifecycle, client factory, flush
-    │   └── seed-data.ts                # Populate tags, keys, cache entries for tests
+    ├── helpers/                         # (planned) Redis lifecycle, seed data
     ├── unit/                           # No external deps required
     │   ├── configuration.test.ts
     │   ├── memory-handler.test.ts
@@ -78,38 +66,32 @@ fragmented-keys-ts/
     │   ├── standard-tag.test.ts
     │   ├── constant-tag.test.ts
     │   ├── standard-key.test.ts
-    │   ├── fragmented-key-ring.test.ts
-    │   ├── encrypted-handler.test.ts
-    │   ├── redis-shard-router.test.ts
-    │   ├── callback-adapter.test.ts
-    │   └── observable-adapter.test.ts
+    │   └── fragmented-key-ring.test.ts
     └── integration/                    # Requires Docker Redis
-        ├── redis-handler.test.ts
-        ├── redis-sentinel.test.ts
-        ├── redis-tag.test.ts
-        ├── redis-key.test.ts
-        ├── redis-key-ring.test.ts
-        ├── redis-sharding.test.ts
-        └── redis-encrypted.test.ts
+        └── redis-handler.test.ts
+├── README.md                           # Project entry point
 ```
 
 ## Module Dependency Graph
 
 ```
-index.ts ─────────────────► interfaces/*        (types only, no runtime)
-promise.ts ───────────────► tag/*, key/*, key-ring/*, cache-handler/*
-callback.ts ──────────────► adapters/callback-adapter ──► promise.ts classes
-observable.ts ────────────► adapters/observable-adapter ─► promise.ts classes
-sync.ts ──────────────────► tag/*, key/*, key-ring/* (sync variants)
-
 configuration.ts ─────────► interfaces/cache-handler
 cache-handler/* ──────────► interfaces/cache-handler, configuration
 tag/* ────────────────────► interfaces/tag, cache-handler, configuration
 key/* ────────────────────► interfaces/key, tag/*
 key-ring/* ───────────────► interfaces/key-ring, tag/*, key/*, cache-handler/*
-encrypted-handler ────────► interfaces/encryption, cache-handler
-redis-shard-router ───────► cache-handler (composes multiple handlers)
 ```
+
+## Planned (Not Yet Implemented)
+
+The following are defined in `package.json` exports but not yet created:
+
+- **Entry points**: `index.ts`, `promise.ts`, `callback.ts`, `observable.ts`, `sync.ts`
+- **Cache handlers**: `redis-sentinel-handler.ts`, `redis-shard-router.ts`, `encrypted-handler.ts`
+- **Adapters**: `callback-adapter.ts`, `observable-adapter.ts`
+- **Encryption**: `aes-256-gcm-strategy.ts`, `noop-strategy.ts`
+- **Test helpers**: `redis-setup.ts`, `seed-data.ts`
+- **Integration tests**: Sentinel, sharding, encryption tests
 
 ## Build Output
 

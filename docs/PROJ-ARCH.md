@@ -29,9 +29,9 @@ Backend abstraction for reading/writing tag versions. All methods are async (Pro
 
 - **MemoryHandler**: In-memory Map for testing (also supports sync interface).
 - **RedisHandler**: ioredis single-instance backend.
-- **RedisSentinelHandler**: ioredis with Sentinel discovery for HA.
-- **RedisShardRouter**: Routes tags/keys to different Redis connections.
-- **EncryptedHandler**: Decorator that encrypts/decrypts values through any handler.
+- *(planned)* **RedisSentinelHandler**: ioredis with Sentinel discovery for HA.
+- *(planned)* **RedisShardRouter**: Routes tags/keys to different Redis connections.
+- *(planned)* **EncryptedHandler**: Decorator that encrypts/decrypts values through any handler.
 
 ## Architecture Diagram
 
@@ -54,11 +54,11 @@ Backend abstraction for reading/writing tag versions. All methods are async (Pro
                                ┌──────────────────┐
                                │   CacheHandler    │
                                │  ┌──────────────┐ │
-                               │  │ Memory       │ │
-                               │  │ Redis        │ │
-                               │  │ Sentinel     │ │
-                               │  │ ShardRouter  │ │
-                               │  │ Encrypted    │ │
+                               │  │ Memory     ✓ │ │
+                               │  │ Redis      ✓ │ │
+                               │  │ Sentinel   ○ │ │
+                               │  │ ShardRouter○ │ │
+                               │  │ Encrypted  ○ │ │
                                │  └──────────────┘ │
                                └──────────────────┘
 
@@ -67,17 +67,17 @@ Backend abstraction for reading/writing tag versions. All methods are async (Pro
 └──────────────────┘
 ```
 
-## Multi-Style API
+## Multi-Style API (Planned)
 
-The library supports 4 invocation styles via sub-entry points:
+The library will support 4 invocation styles via sub-entry points. Entry points are defined in `package.json` but not yet implemented:
 
-| Entry Point | Style | Notes |
-|---|---|---|
-| `fragmented-keys` | Core | Types, interfaces, Configuration, MemoryHandler |
-| `fragmented-keys/promise` | Promise | Default async style, all classes |
-| `fragmented-keys/callback` | Callback | Node-style `(err, result)` wrapper |
-| `fragmented-keys/observable` | Observable | RxJS wrapper (optional peer dep) |
-| `fragmented-keys/sync` | Synchronous | MemoryHandler only |
+| Entry Point | Style | Status | Notes |
+|---|---|---|---|
+| `fragmented-keys` | Core | ○ | Types, interfaces, Configuration, MemoryHandler |
+| `fragmented-keys/promise` | Promise | ○ | Default async style, all classes |
+| `fragmented-keys/callback` | Callback | ○ | Node-style `(err, result)` wrapper |
+| `fragmented-keys/observable` | Observable | ○ | RxJS wrapper (optional peer dep) |
+| `fragmented-keys/sync` | Synchronous | ○ | MemoryHandler only |
 
 Core `CacheHandler` is Promise-based. Adapters wrap for other styles.
 
@@ -93,7 +93,7 @@ When creating tags via KeyRing, options merge in priority order (highest wins):
 
 `Configuration.setCachePrefix("myapp:staging:")` prepends to every key on every handler read/write. Enables multi-tenant or multi-environment sharing of a Redis cluster.
 
-## Encrypted Cache
+## Encrypted Cache (Planned)
 
 `EncryptedHandler` is a decorator wrapping any `CacheHandler`. Values are encrypted before `set()` and decrypted after `get()`. Users provide an `EncryptionStrategy` (built-in: AES-256-GCM via `node:crypto`).
 
@@ -112,7 +112,7 @@ interface CacheEntry<T = unknown> {
 }
 ```
 
-## Sharding
+## Sharding (Planned)
 
 `RedisShardRouter` routes operations to different Redis handlers based on `shardKey` in tag options. `getMulti` fans out by shard and merges results.
 
