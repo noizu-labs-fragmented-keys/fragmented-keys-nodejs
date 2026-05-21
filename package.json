@@ -1,65 +1,174 @@
 {
   "name": "fragmented-keys",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Tag-versioned cache invalidation library for TypeScript",
   "type": "module",
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
-    ".": {
+    "./configuration": {
       "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
+        "types": "./dist/configuration.d.ts",
+        "default": "./dist/configuration.js"
       },
       "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
+        "types": "./dist/configuration.d.cts",
+        "default": "./dist/configuration.cjs"
       }
     },
-    "./promise": {
+    "./interfaces/cache-handler": {
       "import": {
-        "types": "./dist/promise.d.ts",
-        "default": "./dist/promise.js"
+        "types": "./dist/interfaces/cache-handler.d.ts",
+        "default": "./dist/interfaces/cache-handler.js"
       },
       "require": {
-        "types": "./dist/promise.d.cts",
-        "default": "./dist/promise.cjs"
+        "types": "./dist/interfaces/cache-handler.d.cts",
+        "default": "./dist/interfaces/cache-handler.cjs"
       }
     },
-    "./callback": {
+    "./interfaces/cache-handler-sync": {
       "import": {
-        "types": "./dist/callback.d.ts",
-        "default": "./dist/callback.js"
+        "types": "./dist/interfaces/cache-handler-sync.d.ts",
+        "default": "./dist/interfaces/cache-handler-sync.js"
       },
       "require": {
-        "types": "./dist/callback.d.cts",
-        "default": "./dist/callback.cjs"
+        "types": "./dist/interfaces/cache-handler-sync.d.cts",
+        "default": "./dist/interfaces/cache-handler-sync.cjs"
       }
     },
-    "./observable": {
+    "./interfaces/tag": {
       "import": {
-        "types": "./dist/observable.d.ts",
-        "default": "./dist/observable.js"
+        "types": "./dist/interfaces/tag.d.ts",
+        "default": "./dist/interfaces/tag.js"
       },
       "require": {
-        "types": "./dist/observable.d.cts",
-        "default": "./dist/observable.cjs"
+        "types": "./dist/interfaces/tag.d.cts",
+        "default": "./dist/interfaces/tag.cjs"
       }
     },
-    "./sync": {
+    "./interfaces/key": {
       "import": {
-        "types": "./dist/sync.d.ts",
-        "default": "./dist/sync.js"
+        "types": "./dist/interfaces/key.d.ts",
+        "default": "./dist/interfaces/key.js"
       },
       "require": {
-        "types": "./dist/sync.d.cts",
-        "default": "./dist/sync.cjs"
+        "types": "./dist/interfaces/key.d.cts",
+        "default": "./dist/interfaces/key.cjs"
+      }
+    },
+    "./interfaces/key-ring": {
+      "import": {
+        "types": "./dist/interfaces/key-ring.d.ts",
+        "default": "./dist/interfaces/key-ring.js"
+      },
+      "require": {
+        "types": "./dist/interfaces/key-ring.d.cts",
+        "default": "./dist/interfaces/key-ring.cjs"
+      }
+    },
+    "./interfaces/encryption": {
+      "import": {
+        "types": "./dist/interfaces/encryption.d.ts",
+        "default": "./dist/interfaces/encryption.js"
+      },
+      "require": {
+        "types": "./dist/interfaces/encryption.d.cts",
+        "default": "./dist/interfaces/encryption.cjs"
+      }
+    },
+    "./interfaces/types": {
+      "import": {
+        "types": "./dist/interfaces/types.d.ts",
+        "default": "./dist/interfaces/types.js"
+      },
+      "require": {
+        "types": "./dist/interfaces/types.d.cts",
+        "default": "./dist/interfaces/types.cjs"
+      }
+    },
+    "./cache-entry/cache-entry": {
+      "import": {
+        "types": "./dist/cache-entry/cache-entry.d.ts",
+        "default": "./dist/cache-entry/cache-entry.js"
+      },
+      "require": {
+        "types": "./dist/cache-entry/cache-entry.d.cts",
+        "default": "./dist/cache-entry/cache-entry.cjs"
+      }
+    },
+    "./cache-handler/memory-handler": {
+      "import": {
+        "types": "./dist/cache-handler/memory-handler.d.ts",
+        "default": "./dist/cache-handler/memory-handler.js"
+      },
+      "require": {
+        "types": "./dist/cache-handler/memory-handler.d.cts",
+        "default": "./dist/cache-handler/memory-handler.cjs"
+      }
+    },
+    "./cache-handler/redis-handler": {
+      "import": {
+        "types": "./dist/cache-handler/redis-handler.d.ts",
+        "default": "./dist/cache-handler/redis-handler.js"
+      },
+      "require": {
+        "types": "./dist/cache-handler/redis-handler.d.cts",
+        "default": "./dist/cache-handler/redis-handler.cjs"
+      }
+    },
+    "./tag/base-tag": {
+      "import": {
+        "types": "./dist/tag/base-tag.d.ts",
+        "default": "./dist/tag/base-tag.js"
+      },
+      "require": {
+        "types": "./dist/tag/base-tag.d.cts",
+        "default": "./dist/tag/base-tag.cjs"
+      }
+    },
+    "./tag/standard-tag": {
+      "import": {
+        "types": "./dist/tag/standard-tag.d.ts",
+        "default": "./dist/tag/standard-tag.js"
+      },
+      "require": {
+        "types": "./dist/tag/standard-tag.d.cts",
+        "default": "./dist/tag/standard-tag.cjs"
+      }
+    },
+    "./tag/constant-tag": {
+      "import": {
+        "types": "./dist/tag/constant-tag.d.ts",
+        "default": "./dist/tag/constant-tag.js"
+      },
+      "require": {
+        "types": "./dist/tag/constant-tag.d.cts",
+        "default": "./dist/tag/constant-tag.cjs"
+      }
+    },
+    "./key/standard-key": {
+      "import": {
+        "types": "./dist/key/standard-key.d.ts",
+        "default": "./dist/key/standard-key.js"
+      },
+      "require": {
+        "types": "./dist/key/standard-key.d.cts",
+        "default": "./dist/key/standard-key.cjs"
+      }
+    },
+    "./key-ring/fragmented-key-ring": {
+      "import": {
+        "types": "./dist/key-ring/fragmented-key-ring.d.ts",
+        "default": "./dist/key-ring/fragmented-key-ring.js"
+      },
+      "require": {
+        "types": "./dist/key-ring/fragmented-key-ring.d.cts",
+        "default": "./dist/key-ring/fragmented-key-ring.cjs"
       }
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsup",
@@ -87,6 +196,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^1.8.0",
+    "@types/node": "^25.8.0",
     "ioredis": "^5.4.0",
     "rxjs": "^7.8.0",
     "tsup": "^8.0.0",

@@ -1,3 +1,4 @@
+fragmented-keys*.tgz
 node_modules/
 .envrc
 dist/
