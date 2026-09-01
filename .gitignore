@@ -5,3 +5,7 @@ dist/
 *.tsbuildinfo
 .DS_Store
 coverage/
+
+# Work journal — local only, not tracked
+journal/TODAY*
+journal/TOMORROW*
