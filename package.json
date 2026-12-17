@@ -1,9 +1,19 @@
 {
   "name": "fragmented-keys",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Tag-versioned cache invalidation library for TypeScript",
   "type": "module",
   "exports": {
+    "./fk2": {
+      "import": {
+        "types": "./dist/fk2/index.d.ts",
+        "default": "./dist/fk2/index.js"
+      },
+      "require": {
+        "types": "./dist/fk2/index.d.cts",
+        "default": "./dist/fk2/index.cjs"
+      }
+    },
     "./configuration": {
       "import": {
         "types": "./dist/configuration.d.ts",
@@ -165,11 +175,7 @@
       }
     }
   },
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE"
-  ],
+  "files": ["dist", "bin", "README.md", "LICENSE"],
   "scripts": {
     "build": "tsup",
     "test": "vitest run",
@@ -177,7 +183,8 @@
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "tck": "bash scripts/tck.sh"
   },
   "engines": {
     "node": ">=18"
@@ -203,18 +210,14 @@
     "typescript": "^5.5.0",
     "vitest": "^4.1.11"
   },
-  "keywords": [
-    "cache",
-    "invalidation",
-    "redis",
-    "tags",
-    "versioning",
-    "fragmented-keys"
-  ],
+  "keywords": ["cache", "invalidation", "redis", "tags", "versioning", "fragmented-keys"],
   "license": "MIT",
   "author": "Noizu Labs, Inc.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/noizu-labs/fragmented-keys-ts"
+    "url": "git+https://github.com/noizu-labs-fragmented-keys/fragmented-keys-nodejs.git"
+  },
+  "bin": {
+    "fk-shim": "bin/fk-shim"
   }
 }

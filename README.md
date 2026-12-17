@@ -205,6 +205,36 @@ npm run lint         # Check with Biome
 npm run typecheck    # TypeScript type checking
 ```
 
+## FK/2 profile (opt-in)
+
+FK/1 (everything above) is the default and is unchanged. FK-SPEC 2.0 (profile **FK/2**) is a separate, explicitly selected API at `fragmented-keys/fk2`: using it IS the profile switch, so existing FK/1 keys, tags and Django-cache interop are untouched. FK/2 differs in: int64 integer versions seeded as `(now_ms - 1767225600000) * 10` with `SET NX`, atomic `INCR` bumps, canonical tag sort + dedupe, percent-encoding of `%`, `_`, `:`, an `fk2:` marker, an implicit `epoch/global` constant tag (read at resolution time), version-key TTLs, and a metadata sidecar. FK/1 and FK/2 digests never collide.
+
+```ts
+import { Fk2Context, Fk2Key, Fk2Tag, Fk2MemoryHandler, Fk2RedisHandler } from "fragmented-keys/fk2";
+
+const ctx = Fk2Context.default;                 // or new Fk2Context() for isolation
+ctx.setHandler("default", new Fk2RedisHandler(redis));   // or Fk2MemoryHandler
+ctx.prefix = "GNP";                             // process default prefix (fixed per tag at construction)
+ctx.epoch = 2n;                                 // bust everything (must match across runtimes)
+ctx.ttlDefault = 21 * 24 * 3600;                // seconds or "none"; default 21 days
+ctx.ttlKinds.set("zebra", "none");              // per-kind table (kind = tag name)
+
+const user = Fk2Tag.standard("user", "42");
+const key = new Fk2Key("profile", { tags: [user] });
+const digest = await key.digest();              // lowercase MD5 of the composite string
+await user.increment();                         // atomic; { ttl: 3600 | "none" } overrides the policy TTL
+await user.reset({ ttl: "none" });
+const { vtags, surrogateKeys } = await key.vtags();
+```
+
+Versions are `bigint` (full int64; JS `number` is rejected above 2^53 in inputs) and cross the storage boundary as base-10 text. Rings: `new Fk2Ring({ name, tags, defaults })` then `ring.key(group, instances)`. Errors are `Fk2Error` with a `code` (`conflict`, `invalid_input`, `backend_unavailable`, `overflow`, `not_integer`, ...); on `backend_unavailable` callers should compute the value and not cache it (fail open).
+
+**Metadata sidecar:** `Fk2Cache.put(key, value, { ttl, originRequestId })` / `get(keys)` store the value untouched under the digest and a compact JSON sidecar at `<digest>:meta` in one `set_multi` / one `get_multi`. This differs from the FK/1 `CacheEntry` wrapper, which serialises metadata *inside* the cached value; `CacheEntry` stays for FK/1 users.
+
+**Redis handler:** `SET [NX] PX`, `MGET`, `MULTI` for `setMulti`, and a Lua script for increment+TTL (atomic, and it returns the value as a string so int64 values above 2^53 keep every bit).
+
+**Conformance:** `bin/fk-shim` (`node dist/shim.js`) speaks the FK TCK shim protocol; `npm run tck [redis-addr]` builds the runner (needs Go) and runs it. Declares FK/2 `core`, `storage`, `metadata`. The shim needs Node >= 22 to read JSON integers above 2^53.
+
 ## Cross-Language Parity
 
 This is the TypeScript implementation of the fragmented-keys pattern. Implementations also exist for PHP, Python, Java, Swift, and Elixir. Core tag/key/ring semantics are identical across all versions.
