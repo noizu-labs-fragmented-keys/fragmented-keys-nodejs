@@ -5,6 +5,7 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
 spec="${FK_SPEC_DIR:-$here/../fragmented-keys}"
+[ -d "$spec/spec/tck/runner" ] || { echo "set FK_SPEC_DIR to the fragmented-keys spec checkout" >&2; exit 3; }
 runner="${TMPDIR:-/tmp}/fk-tck-nodejs"
 (cd "$spec/spec/tck/runner" && go build -o "$runner" .)
 (cd "$here" && npm run build >/dev/null)
